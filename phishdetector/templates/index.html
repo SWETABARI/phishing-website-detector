@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishDetector — AI-Powered Phishing URL Scanner</title>
+  <meta name="description"
+    content="Instantly detect phishing and fake websites with our AI-powered URL scanner. Stay safe online.">
+  <meta name="keywords" content="phishing detector, URL scanner, website safety, cybersecurity">
+
+  <!-- Favicon -->
+  <link href="static/assets/img/newlogo.jpg" rel="icon">
+  <link href="static/assets/img/newlogo.jpg" rel="apple-touch-icon">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- AOS animations (kept for section reveals) -->
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Design System -->
+  <link href="static/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header id="header">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="{{ url_for('home') }}" class="logo-link">
+        <div class="logo-icon">🛡️</div>
+        <span class="logo-text">Phish<span>Detector</span></span>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links">
+        <li class="active"><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('usecases') }}" target="_blank" rel="noopener noreferrer">Use Cases</a></li>
+        <li class="dropdown">
+          <a href="#">Help <span class="dropdown-arrow">▾</span></a>
+          <ul class="dropdown-menu">
+            <li class="sub-dropdown">
+              <a href="#">Report Phishing <span class="dropdown-arrow">›</span></a>
+              <ul class="sub-dropdown-menu">
+                <li><a href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank">Google
+                    Safe Browsing</a></li>
+                <li><a href="https://support.google.com/websearch/answer/106318" target="_blank">Google Support</a></li>
+              </ul>
+            </li>
+            <li class="sub-dropdown">
+              <a href="#">Phishing Quiz <span class="dropdown-arrow">›</span></a>
+              <ul class="sub-dropdown-menu">
+                <li><a href="https://www.phishingbox.com/phishing-iq-test" target="_blank">PhishingBox</a></li>
+                <li><a href="https://www.intradyn.com/phishing-quiz/" target="_blank">Intradyn</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-spacer"></div>
+
+      <!-- Download guide -->
+      <a href="static/assets/Phishing Website Identification.pdf" class="btn-download" download="PhishingGuide">
+        <i class="fa-solid fa-download"></i> Download Guide
+      </a>
+
+      <!-- Mobile toggle -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" id="mobileIcon"></i>
+      </button>
+
+    </div>
+  </header>
+  <!-- End Header -->
+
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="hero-content" data-aos="fade-up" data-aos-delay="50">
+
+      <!-- Headline -->
+      <h1 class="hero-title">Detect Phishing<br>Websites Instantly</h1>
+      <p class="hero-subtitle">
+        Enter any URL below to scan it with our machine-learning model.<br>
+        Stay protected from fake &amp; malicious websites in seconds.
+      </p>
+
+      <!-- Scanner Card -->
+      <div class="scanner-card">
+        <div class="scanner-label">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          URL Scanner
+        </div>
+
+        <form action="/result" method="POST" role="form" id="scanForm">
+          <div class="scanner-row">
+            <input type="url" id="urlInput" name="name" class="url-input" placeholder="https://example.com" required
+              autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn-scan">
+              <i class="fa-solid fa-shield-halved"></i>
+              Scan URL
+            </button>
+          </div>
+
+          <!-- Result block (Jinja) -->
+          {% if name %}
+          <div class="result-block {% if name[3] %}safe{% else %}danger{% endif %}">
+            <div class="result-info">
+              <div class="result-icon">
+                {% if name[3] %}
+                <i class="fa-solid fa-shield-check"></i>
+                {% else %}
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                {% endif %}
+              </div>
+              <div class="result-text">
+                <div class="url-scanned">{{ name[0] }}</div>
+                <div class="verdict">Website is {{ name[1] }} to use</div>
+              </div>
+            </div>
+            <button class="btn-visit {% if name[3] %}safe-btn{% else %}danger-btn{% endif %}"
+              onclick="window.open('{{ name[0] }}', '_blank')" type="button">
+              {{ name[2] }}
+              <i class="fa-solid {% if name[3] %}fa-arrow-up-right-from-square{% else %}fa-ban{% endif %}"
+                style="margin-left:6px;font-size:12px;"></i>
+            </button>
+          </div>
+          {% endif %}
+
+        </form>
+      </div>
+      <!-- End Scanner Card -->
+    </div>
+  </section>
+  <!-- End Hero -->
+
+
+  <!-- ===== STATS STRIP ===== -->
+  <div class="stats-strip" data-aos="fade-up">
+    <div class="stat-item">
+      <div class="stat-value">30+</div>
+      <div class="stat-label">URL Features Analysed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">97%</div>
+      <div class="stat-label">Detection Accuracy</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">&lt;1s</div>
+      <div class="stat-label">Average Scan Time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">ML</div>
+      <div class="stat-label">Gradient Boost Model</div>
+    </div>
+  </div>
+
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section id="faq">
+    <div class="faq-container">
+
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag">Learn More</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about phishing and how to stay safe.</p>
+      </div>
+
+      <div class="faq-list" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="faq-item open">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="faq-question-left">
+              <div class="faq-q-icon"><i class="fa-solid fa-circle-question"></i></div>
+              <span class="faq-q-text">What is phishing?</span>
+            </div>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </button>
+          <div class="faq-body">
+            <p>
+              Phishing is a cybercrime where attackers pose as legitimate institutions via email, phone,
+              or text to lure individuals into revealing sensitive data — such as passwords, banking details,
+              or personal information. It is one of the most common and effective forms of social engineering.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="faq-question-left">
+              <div class="faq-q-icon"><i class="fa-solid fa-circle-question"></i></div>
+              <span class="faq-q-text">Why should I be concerned about phishing?</span>
+            </div>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </button>
+          <div class="faq-body">
+            <p>Successful phishing attacks can:</p>
+            <ul>
+              <li>Cause significant financial loss for victims</li>
+              <li>Put your personal and identity data at risk</li>
+              <li>Compromise your devices and connected systems</li>
+              <li>Lead to account takeovers or corporate data breaches</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="faq-question-left">
+              <div class="faq-q-icon"><i class="fa-solid fa-circle-question"></i></div>
+              <span class="faq-q-text">What are the major types of phishing attacks?</span>
+            </div>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </button>
+          <div class="faq-body">
+            <ul>
+              <li><strong>Deceptive Phishing:</strong> Fraudsters impersonate a legitimate company to steal credentials.
+              </li>
+              <li><strong>Spear Phishing:</strong> Targeted attacks on specific individuals using personalised
+                information.</li>
+              <li><strong>Smishing:</strong> Phishing via SMS text messages.</li>
+              <li><strong>Vishing:</strong> Voice/VoIP-based phishing calls.</li>
+              <li><strong>Clone Phishing:</strong> Exact duplication of a legitimate email to appear authentic.</li>
+              <li><strong>Domain Spoofing:</strong> Forging a company's domain in emails to deceive recipients.</li>
+              <li><strong>Malvertising:</strong> Malicious ads that trigger malware downloads.</li>
+              <li><strong>Whaling:</strong> High-value targets like executives are specifically targeted.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="faq-question-left">
+              <div class="faq-q-icon"><i class="fa-solid fa-circle-question"></i></div>
+              <span class="faq-q-text">How can I protect myself as an end user?</span>
+            </div>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </button>
+          <div class="faq-body">
+            <ul>
+              <li>Use strong, unique passwords and enable two-factor authentication</li>
+              <li>Never share personal information via unsolicited email or call</li>
+              <li>Only open attachments from verified, trusted sources</li>
+              <li>Watch for typos, mismatched domains, and urgent language in messages</li>
+              <li>Use this tool to verify URLs before clicking any suspicious link</li>
+              <li>Keep your software and antivirus updated at all times</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="faq-question-left">
+              <div class="faq-q-icon"><i class="fa-solid fa-circle-question"></i></div>
+              <span class="faq-q-text">How can companies defend against phishing?</span>
+            </div>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </button>
+          <div class="faq-body">
+            <ul>
+              <li><strong>Train Employees</strong> — Security awareness training is the single most effective defence.
+              </li>
+              <li><strong>Update Antivirus Software</strong> — Keep all endpoint protection current and active.</li>
+              <li><strong>Implement Email Filters</strong> — Use spam and phishing detection at the mail server level.
+              </li>
+              <li><strong>Stay Informed</strong> — Monitor emerging phishing trends and update defences accordingly.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- End FAQ -->
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <a href="https://phishingquiz.withgoogle.com/" target="_blank" class="footer-quiz-btn">
+        <img src="static/assets/img/google.png" alt="Google">
+        Take Google's Official Phishing Test
+        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;opacity:0.7;"></i>
+      </a>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">
+        <span>PhishDetector</span> &copy; 2026 — All Rights Reserved
+      </p>
+    </div>
+  </footer>
+  <!-- End Footer -->
+
+  <!-- Back to top -->
+  <a href="#hero" class="back-to-top" id="backToTop"><i class="fa-solid fa-chevron-up"></i></a>
+
+  <!-- AOS JS -->
+  <script src="static/assets/vendor/aos/aos.js"></script>
+
+  <!-- Main JS -->
+  <script>
+    // Init AOS
+    AOS.init({ duration: 600, easing: 'ease-out-quad', once: true, offset: 60 });
+
+    // FAQ accordion toggle
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      // Open clicked unless it was already open
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Back to top visibility
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) btt.classList.add('visible');
+      else btt.classList.remove('visible');
+    });
+
+    // Mobile nav toggle (shows/hides nav links)
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileIcon = document.getElementById('mobileIcon');
+    const navLinks = document.querySelector('.nav-links');
+    let mobileOpen = false;
+    mobileToggle.addEventListener('click', () => {
+      mobileOpen = !mobileOpen;
+      if (mobileOpen) {
+        navLinks.style.display = 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '68px';
+        navLinks.style.left = '0';
+        navLinks.style.right = '0';
+        navLinks.style.background = 'rgba(8,12,26,0.97)';
+        navLinks.style.padding = '16px 24px';
+        navLinks.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+        navLinks.style.zIndex = '999';
+        mobileIcon.className = 'fa-solid fa-xmark';
+      } else {
+        navLinks.removeAttribute('style');
+        mobileIcon.className = 'fa-solid fa-bars';
+      }
+    });
+  </script>
+
+</body>
+
+</html>

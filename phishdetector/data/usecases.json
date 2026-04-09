@@ -1,0 +1,91 @@
+{
+  "usecases": [
+    {
+      "number": 1,
+      "tag": "Spear Phishing · 2016",
+      "title": "John Podesta's Gmail Account Hack",
+      "description": [
+        "One of the most politically charged phishing incidents in history. John Podesta, chairman of Hillary Clinton's 2016 presidential campaign, had his Gmail account compromised by a Russian hacker group known as <strong>Fancy Bear</strong>.",
+        "The attackers posed as Google and sent an email claiming he needed to reset his password due to suspicious activity. A campaign staffer mistakenly clicked the malicious link, handing the hackers full access. Thousands of Podesta's emails were subsequently published on WikiLeaks weeks before the November election."
+      ],
+      "impact": "Leaked 50,000+ emails — influenced a US election"
+    },
+    {
+      "number": 2,
+      "tag": "Email Phishing · 2018",
+      "title": "BenefitMall Employee Credential Breach",
+      "description": [
+        "Between <strong>June and October 2018</strong>, BenefitMall — a major HR and payroll solutions company — suffered a major data breach when employee email credentials were stolen via a phishing attack. Attackers used the credentials to access the company's systems for months."
+      ],
+      "data_list": [
+        "Full names and email addresses",
+        "Dates of birth and Social Security numbers",
+        "Bank account and insurance premium payment information"
+      ],
+      "impact": "200,000+ businesses and their employees at risk"
+    },
+    {
+      "number": 3,
+      "tag": "Spear Phishing + Malware · 2014",
+      "title": "Sony Pictures Entertainment Hack",
+      "description": [
+        "In retaliation for producing <em>\"The Interview\"</em>, a North Korean government-backed group launched a devastating attack on Sony Pictures in <strong>November 2014</strong>. Using targeted spear-phishing emails carrying malware, the attackers silently penetrated Sony's network and conducted months of covert reconnaissance.",
+        "They ultimately stole and wiped confidential company data, threatened executives and employees, leaked unreleased films, and disabled thousands of computers across Sony's global infrastructure."
+      ],
+      "impact": "Estimated $100M+ in damages"
+    },
+    {
+      "number": 4,
+      "tag": "Healthcare Phishing · 2019",
+      "title": "Methodist Hospitals Patient Data Breach",
+      "description": [
+        "In <strong>August 2019</strong>, investigators confirmed that <strong>Methodist Hospitals</strong> in Gary, Indiana had suffered a phishing-driven data breach affecting over 68,000 patients. At least two employee email accounts were compromised — the breach went undetected for weeks until a suspicious activity report was filed."
+      ],
+      "data_list": [
+        "Names, addresses, and dates of birth",
+        "Social Security and passport numbers",
+        "Health insurance, bank account, and treatment information",
+        "Electronic signatures and login credentials"
+      ],
+      "impact": "68,000+ patients at risk of identity theft"
+    },
+    {
+      "number": 5,
+      "tag": "Financial Phishing · 2019",
+      "title": "University of Wisconsin-Parkside Fraud",
+      "description": [
+        "In <strong>June 2019</strong>, the University of Wisconsin-Parkside discovered they had been defrauded of <strong>$315,000</strong> via a phishing attack. An employee was tricked into changing the routing and bank account numbers of two UW system vendors — redirecting payments to fraudulent accounts.",
+        "The breach went undetected until a new bank account notification raised a red flag. By that point, multiple fraudulent transfers had already been processed."
+      ],
+      "impact": "$315,000 lost in fraudulent transfers"
+    },
+    {
+      "number": 6,
+      "tag": "Vishing · 2023",
+      "title": "MGM Resorts Ransomware Attack",
+      "description": [
+        "The Scattered Spider threat group successfully compromised MGM Resorts through a vishing (voice phishing) attack directed at the IT help desk. By finding employee information on LinkedIn, they successfully reset MFA."
+      ],
+      "impact": "$100M+ in losses, massive operational disruption across Las Vegas properties"
+    },
+    {
+      "number": 7,
+      "tag": "SMS Phishing · 2022",
+      "title": "Twilio SMS Phishing (0ktapus)",
+      "description": [
+        "Employees received SMS messages masquerading as IT department password expiry notifications. The links led to a fake Okta login page, bypassing MFA. Over 125 organizations were breached downstream."
+      ],
+      "impact": "125+ organizations breached, source code accessed"
+    },
+    {
+      "number": 8,
+      "tag": "Targeted Phishing · 2023",
+      "title": "Okta Cross-Tenant Impersonation Breach",
+      "description": [
+        "Attackers gained unauthorized access to Okta's support case management system using stolen credentials likely obtained via targeted phishing. This allowed access to HAR files containing session tokens."
+      ],
+      "impact": "Compromised session tokens, unauthorized access to client environments"
+    }
+  ],
+  "last_updated": "2024-10-06T12:00:00Z"
+}
